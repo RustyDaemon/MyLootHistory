@@ -1,5 +1,5 @@
 --[[
-RustyKit UI kit 1.6.1
+RustyKit UI kit 1.7.0
 Copyright (C) 2026 RustyDaemon (https://github.com/RustyDaemon)
 
 See License file for details.

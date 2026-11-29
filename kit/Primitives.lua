@@ -1,5 +1,5 @@
 --[[
-RustyKit UI kit 1.6.1
+RustyKit UI kit 1.7.0
 Copyright (C) 2026 RustyDaemon (https://github.com/RustyDaemon)
 
 See License file for details.
@@ -43,9 +43,10 @@ end
 
 local measurePending = false
 
--- A frame's effective scale has caught up with the change only by the next frame. Events that come
--- together, as a new resolution's do, measure once.
-scaleWatcher:SetScript("OnEvent", function()
+-- Measures every line again on the next frame, once however many calls come before it. An addon
+-- that rescales a frame of its own calls it, since no event says so; a frame's effective scale
+-- has caught up with the change only by the next frame.
+function UI:remeasure()
     if (measurePending) then return end
 
     measurePending = true
@@ -55,6 +56,11 @@ scaleWatcher:SetScript("OnEvent", function()
 
         for _, measure in ipairs(measures) do pcall(measure) end
     end)
+end
+
+-- Events that come together, as a new resolution's do, measure once.
+scaleWatcher:SetScript("OnEvent", function()
+    UI:remeasure()
 end)
 
 -- Snapping rounds each side of a texture to the pixel grid on its own, so a one-pixel line whose
