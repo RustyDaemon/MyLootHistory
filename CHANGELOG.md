@@ -1,3 +1,7 @@
+## 2.10.1
+
+- Updated for Retail 12.1.7.
+
 ## 2.10.0
 
 - The settings are down to five pages. **Keep history for** and **Clear data** moved onto **Statistics**, with the website address; the Data, Debug and FAQ pages are gone.
